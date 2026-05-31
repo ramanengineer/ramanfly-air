@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
       const dayEnd = new Date(`${date}T23:59:59+12:00`);
       query.departureUTC = { $gte: dayStart, $lte: dayEnd };
     } else {
-      // Default: only show future flights
+      // Default: only show to future flights
       query.departureUTC = { $gte: new Date() };
     }
 

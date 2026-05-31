@@ -22,11 +22,11 @@ interface Flight {
 
 const AIRPORT_OPTIONS = [
   { code: '', label: 'Any airport' },
-  { code: 'NZNE', label: 'Dairy Flat (NZNE) — Auckland' },
+  { code: 'NZNE', label: 'Dairy Flat (NZNE) Auckland' },
   { code: 'YSSY', label: 'Sydney (YSSY)' },
   { code: 'NZRO', label: 'Rotorua (NZRO)' },
-  { code: 'NZCI', label: 'Chatham Islands — Tuuta (NZCI)' },
-  { code: 'NZGB', label: 'Great Barrier Island — Claris (NZGB)' },
+  { code: 'NZCI', label: 'Chatham Islands Tuuta (NZCI)' },
+  { code: 'NZGB', label: 'Great Barrier Island Claris (NZGB)' },
   { code: 'NZTL', label: 'Lake Tekapo (NZTL)' },
 ];
 

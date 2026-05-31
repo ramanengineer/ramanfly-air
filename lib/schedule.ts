@@ -1,6 +1,3 @@
-// Flight schedule generator
-// Timezones: NZ Mainland UTC+12, Chatham UTC+12:45, Sydney UTC+10
-
 export const AIRPORTS: Record<string, { name: string; tz: string; offsetMin: number }> = {
   NZNE: { name: 'Dairy Flat', tz: 'Pacific/Auckland', offsetMin: 720 },
   YSSY: { name: 'Sydney', tz: 'Australia/Sydney', offsetMin: 600 },
@@ -10,7 +7,6 @@ export const AIRPORTS: Record<string, { name: string; tz: string; offsetMin: num
   NZTL: { name: 'Lake Tekapo', tz: 'Pacific/Auckland', offsetMin: 720 },
 };
 
-// Convert local time (HH:MM) on a date to UTC Date
 function localToUTC(dateStr: string, timeStr: string, offsetMin: number): Date {
   const [year, month, day] = dateStr.split('-').map(Number);
   const [hour, min] = timeStr.split(':').map(Number);
@@ -37,10 +33,9 @@ interface ScheduledFlight {
 export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
   const flights: ScheduledFlight[] = [];
   const now = new Date();
-  // Start from this Monday
   const startDate = new Date(now);
   startDate.setUTCHours(0, 0, 0, 0);
-  const dayOfWeek = startDate.getUTCDay(); // 0=Sun
+  const dayOfWeek = startDate.getUTCDay(); 
   const daysToMonday = dayOfWeek === 0 ? 1 : (8 - dayOfWeek) % 7 || 7;
   startDate.setUTCDate(startDate.getUTCDate() - (dayOfWeek === 1 ? 0 : dayOfWeek === 0 ? 6 : dayOfWeek - 1));
 
@@ -52,15 +47,12 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
     const weekStart = new Date(startDate);
     weekStart.setUTCDate(startDate.getUTCDate() + week * 7);
 
-    // Helper: get date string for day offset (0=Mon, 1=Tue, ...)
     const dateStr = (dayOffset: number) => {
       const d = new Date(weekStart);
       d.setUTCDate(weekStart.getUTCDate() + dayOffset);
       return d.toISOString().split('T')[0];
     };
 
-    // === SYDNEY SERVICE (SyberJet SJ30i, 6 pax) ===
-    // Outbound: Friday (dayOffset=4) depart Dairy Flat 10:00 NZ, arrive Sydney ~15:30 (3.5h westbound)
     {
       const dep = localToUTC(dateStr(4), '10:00', NZ);
       const arr = localToUTC(dateStr(4), '15:30', SY);
@@ -73,7 +65,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
         aircraft: 'SyberJet SJ30i', capacity: 6, price: 1200, bookedSeats: 0,
       });
     }
-    // Return: Sunday (dayOffset=6) depart Sydney 14:00 SY, arrive Dairy Flat ~17:30 NZ (2.5h eastbound)
     {
       const dep = localToUTC(dateStr(6), '14:00', SY);
       const arr = localToUTC(dateStr(6), '17:30', NZ);
@@ -87,9 +78,7 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
       });
     }
 
-    // === ROTORUA SHUTTLE (Cirrus SF50, 4 pax) — Mon–Fri ===
     for (let d = 0; d < 5; d++) {
-      // Morning: depart NZNE 07:00, arrive NZRO 08:00 (1h)
       {
         const dep = localToUTC(dateStr(d), '07:00', NZ);
         const arr = localToUTC(dateStr(d), '08:00', NZ);
@@ -102,7 +91,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
           aircraft: 'Cirrus SF50', capacity: 4, price: 180, bookedSeats: 0,
         });
       }
-      // Return morning: depart NZRO 09:00, arrive NZNE 10:00
       {
         const dep = localToUTC(dateStr(d), '09:00', NZ);
         const arr = localToUTC(dateStr(d), '10:00', NZ);
@@ -115,7 +103,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
           aircraft: 'Cirrus SF50', capacity: 4, price: 180, bookedSeats: 0,
         });
       }
-      // Afternoon: depart NZNE 16:30, arrive NZRO 17:30
       {
         const dep = localToUTC(dateStr(d), '16:30', NZ);
         const arr = localToUTC(dateStr(d), '17:30', NZ);
@@ -128,7 +115,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
           aircraft: 'Cirrus SF50', capacity: 4, price: 180, bookedSeats: 0,
         });
       }
-      // Return evening: depart NZRO 19:00, arrive NZNE 20:00
       {
         const dep = localToUTC(dateStr(d), '19:00', NZ);
         const arr = localToUTC(dateStr(d), '20:00', NZ);
@@ -143,8 +129,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
       }
     }
 
-    // === GREAT BARRIER ISLAND (Cirrus SF50, 4 pax) ===
-    // Outbound Mon/Wed/Fri (0,2,4), depart NZNE 09:00, arrive NZGB 10:00
     for (const d of [0, 2, 4]) {
       const dep = localToUTC(dateStr(d), '09:00', NZ);
       const arr = localToUTC(dateStr(d), '10:00', NZ);
@@ -157,7 +141,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
         aircraft: 'Cirrus SF50', capacity: 4, price: 220, bookedSeats: 0,
       });
     }
-    // Return Tue/Thu/Sat (1,3,5), depart NZGB 09:00, arrive NZNE 10:00
     for (const d of [1, 3, 5]) {
       const dep = localToUTC(dateStr(d), '09:00', NZ);
       const arr = localToUTC(dateStr(d), '10:00', NZ);
@@ -170,9 +153,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
         aircraft: 'Cirrus SF50', capacity: 4, price: 220, bookedSeats: 0,
       });
     }
-
-    // === CHATHAM ISLANDS (HondaJet Elite, 5 pax) ===
-    // Outbound Tue/Fri (1,4), depart NZNE 08:00, arrive NZCI 10:45 (~2h westbound)
     for (const d of [1, 4]) {
       const dep = localToUTC(dateStr(d), '08:00', NZ);
       const arr = localToUTC(dateStr(d), '10:45', CH);
@@ -185,7 +165,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
         aircraft: 'HondaJet Elite', capacity: 5, price: 650, bookedSeats: 0,
       });
     }
-    // Return Wed/Sat (2,5), depart NZCI 10:00, arrive NZNE 11:45 (~1.75h eastbound)
     for (const d of [2, 5]) {
       const dep = localToUTC(dateStr(d), '10:00', CH);
       const arr = localToUTC(dateStr(d), '11:45', NZ);
@@ -199,8 +178,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
       });
     }
 
-    // === LAKE TEKAPO (HondaJet Elite, 5 pax) ===
-    // Outbound Mon (0), depart NZNE 09:00, arrive NZTL 11:00 (2h southbound)
     {
       const dep = localToUTC(dateStr(0), '09:00', NZ);
       const arr = localToUTC(dateStr(0), '11:00', NZ);
@@ -213,7 +190,6 @@ export function generateFlights(weeksAhead = 8): ScheduledFlight[] {
         aircraft: 'HondaJet Elite', capacity: 5, price: 480, bookedSeats: 0,
       });
     }
-    // Return Tue (1), depart NZTL 09:00, arrive NZNE 11:00
     {
       const dep = localToUTC(dateStr(1), '09:00', NZ);
       const arr = localToUTC(dateStr(1), '11:00', NZ);

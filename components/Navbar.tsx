@@ -17,12 +17,8 @@ export default function Navbar() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '64px',
       }}>
         <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <path d="M4 20L14 4L24 20H16L14 16L12 20H4Z" fill="#c9a84c" opacity="0.9"/>
-            <path d="M8 20H20" stroke="#4a9eff" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
           <span className="font-display" style={{ fontSize: '1.35rem', color: 'var(--gold)', letterSpacing: '0.08em' }}>
-            DAIRYFLAT AIR
+            RAMANFLY AIR
           </span>
         </Link>
 
